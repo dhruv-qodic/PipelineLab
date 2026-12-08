@@ -1,21 +1,35 @@
-name: My First CI Workflow
+name: Node.js CI Setup
 
 on:
   push:
     branches:
       - main
 
+  workflow_dispatch:
+
 jobs:
-  hello:
-    name: First Automation Job
+  validate:
+    name: Node.js Environment Setup
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print welcome message
-        run: echo "Hello from GitHub Actions!"
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Print current directory
-        run: pwd
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
 
-      - name: Show files
-        run: ls -la
+      - name: Check Node version
+        run: node --version
+
+      - name: Check npm version
+        run: npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: List installed packages
+        run: npm list --depth=0
