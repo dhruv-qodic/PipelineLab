@@ -7,6 +7,8 @@ function App() {
       <p>Learn CI/CD by building and deploying applications.</p>
 
       <Counter />
+
+      <h2>hello Bhai</h2>
     </main>
   );
 }
