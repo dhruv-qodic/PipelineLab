@@ -1,23 +1,19 @@
 import { useState } from 'react';
 
 function Counter() {
-    const [count, setCount] = useState(0);
+  const [count, setCount] = useState(0);
 
-    return (
-        <section>
-            <h2>Counter: {count}</h2>
+  return (
+    <section>
+      <h2>Counter: {count}</h2>
 
-            <button onClick={() => setCount((prev) => prev + 1)}>
-                Increment
-            </button>
+      <button onClick={() => setCount((prev) => prev + 1)}>Increment</button>
 
-            <button onClick={() => setCount((prev) => prev - 1)}>
-                Decrement
-            </button>
+      <button onClick={() => setCount((prev) => prev - 1)}>Decrement</button>
 
-            <button onClick={() => setCount(0)}>Reset</button>
-        </section>
-    );
+      <button onClick={() => setCount(0)}>Reset</button>
+    </section>
+  );
 }
 
 export default Counter;
