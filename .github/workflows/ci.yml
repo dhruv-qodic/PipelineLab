@@ -1,0 +1,21 @@
+name: My First CI Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  hello:
+    name: First Automation Job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print welcome message
+        run: echo "Hello from GitHub Actions!"
+
+      - name: Print current directory
+        run: pwd
+
+      - name: Show files
+        run: ls -la
