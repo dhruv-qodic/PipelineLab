@@ -1,16 +1,24 @@
-name: Node.js CI Setup
+name: PipelineLab CI
 
 on:
   push:
     branches:
       - main
 
+  pull_request:
+    branches:
+      - main
+
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   validate:
-    name: Node.js Environment Setup
+    name: Code Quality & Testing
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -19,17 +27,17 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
-
-      - name: Check Node version
-        run: node --version
-
-      - name: Check npm version
-        run: npm --version
 
       - name: Install dependencies
         run: npm ci
 
-      - name: List installed packages
-        run: npm list --depth=0
+      - name: Check code formatting
+        run: npm run format:check
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run tests with coverage
+        run: npm run test:coverage
